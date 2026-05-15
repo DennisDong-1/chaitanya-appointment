@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_chaitanya_appointment_root"
+                  name="Chaitanya Booking"
+                  sequence="40"/>
+
+        <menuitem id="menu_chaitanya_booking"
+                  name="Bookings"
+                  parent="menu_chaitanya_appointment_root"
+                  action="action_chaitanya_booking"
+                  sequence="1"/>
+
+        <menuitem id="menu_chaitanya_service"
+                  name="Services"
+                  parent="menu_chaitanya_appointment_root"
+                  action="action_chaitanya_service"
+                  sequence="2"/>
+
+        <menuitem id="menu_chaitanya_service_category"
+                  name="Categories"
+                  parent="menu_chaitanya_appointment_root"
+                  action="action_chaitanya_service_category"
+                  sequence="3"/>
+
+        <menuitem id="menu_chaitanya_provider"
+                  name="Therapists"
+                  parent="menu_chaitanya_appointment_root"
+                  action="action_chaitanya_provider"
+                  sequence="4"/>
+
+        <menuitem id="menu_chaitanya_working_day"
+                  name="Working days"
+                  parent="menu_chaitanya_appointment_root"
+                  action="action_chaitanya_working_day"
+                  sequence="5"/>
+
+    </data>
+</odoo>

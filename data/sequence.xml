@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_chaitanya_booking" model="ir.sequence">
+            <field name="name">Chaitanya Booking</field>
+            <field name="code">chaitanya.appointment.booking</field>
+            <field name="prefix">CHB/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

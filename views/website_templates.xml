@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="services_page" name="Chaitanya Services">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt-5 pb-3">
+                    <div class="container">
+                        <h1 class="mb-4">Our services</h1>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <a href="/chaitanya/services"
+                               t-attf-class="btn btn-sm #{'btn-primary' if not active_category_id else 'btn-outline-primary'}">
+                                All
+                            </a>
+                            <t t-foreach="categories" t-as="cat">
+                                <a t-attf-href="/chaitanya/services?category=#{cat.id}"
+                                   t-attf-class="btn btn-sm #{'btn-primary' if active_category_id == cat.id else 'btn-outline-primary'}">
+                                    <t t-esc="cat.name"/>
+                                </a>
+                            </t>
+                        </div>
+                        <div class="row g-4">
+                            <t t-foreach="services" t-as="service">
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="card h-100 shadow-sm">
+                                        <div class="card-body">
+                                            <div class="text-muted small mb-1"
+                                                 t-if="service.category_id">
+                                                <t t-esc="service.category_id.name"/>
+                                            </div>
+                                            <h5 class="card-title" t-esc="service.name"/>
+                                            <p class="card-text text-muted">
+                                                <t t-esc="service.duration_minutes"/> min
+                                                ·
+                                                <t t-esc="service.price"
+                                                   t-options="{'widget': 'monetary', 'display_currency': service.currency_id}"/>
+                                            </p>
+                                            <a t-attf-href="/chaitanya/service/#{service.id}"
+                                               class="btn btn-primary btn-sm">
+                                                View &amp; book
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-if="not services">
+                                <div class="col-12">
+                                    <p class="text-muted">No services published yet.</p>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="service_detail_page" name="Chaitanya Service Detail">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="pt-5 pb-5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <p class="text-muted mb-1" t-if="service.category_id">
+                                    <t t-esc="service.category_id.name"/>
+                                </p>
+                                <h1 t-esc="service.name"/>
+                                <p class="lead">
+                                    <t t-esc="service.duration_minutes"/> minutes ·
+                                    <t t-esc="service.price"
+                                       t-options="{'widget': 'monetary', 'display_currency': service.currency_id}"/>
+                                </p>
+                                <div t-if="service.description" class="mb-4">
+                                    <h4>Overview</h4>
+                                    <div t-field="service.description"/>
+                                </div>
+                                <div t-if="service.benefits">
+                                    <h4>Benefits</h4>
+                                    <div t-field="service.benefits"/>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Ready to book?</h5>
+                                        <p class="text-muted small">
+                                            Full booking flow (therapist vs availability, sign-in, payment)
+                                            comes next. For now, staff can create bookings from the backend.
+                                        </p>
+                                        <a href="/chaitanya/services" class="btn btn-outline-secondary w-100 mb-2">
+                                            Back to services
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <record id="menu_chaitanya_services_website" model="website.menu">
+        <field name="name">Services</field>
+        <field name="url">/chaitanya/services</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">50</field>
+    </record>
+
+</odoo>
